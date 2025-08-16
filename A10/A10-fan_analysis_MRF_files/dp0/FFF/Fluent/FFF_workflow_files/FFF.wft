@@ -1,0 +1,295 @@
+{
+    "workflow": {
+        "version": "24.2",
+        "ROOT": {
+            "TaskObject:TaskObject1": {
+                "Arguments": {
+                    "FileName": "F:\\computational heat transfer\\A10\\A10-fan_analysis_MRF_files\\dp0\\FFF\\DM\\FFF.scdoc",
+                    "ImportCadPreferences": {
+                        "MaxFacetLength": "0"
+                    },
+                    "LengthUnit": "m",
+                    "NumParts": "2"
+                },
+                "CommandName": "ImportGeometry",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Import Geometry"
+            },
+            "TaskObject:TaskObject2": {
+                "Arguments": "",
+                "CommandName": "AddLocalSizingWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound",
+                "_name_": "Add Local Sizing"
+            },
+            "TaskObject:TaskObject3": {
+                "Arguments": {
+                    "ExecuteShareTopology": "Yes",
+                    "OriginalZones": [
+                        "symmetry_cyclic_1",
+                        "symmetry_cyclic_2",
+                        "wall_hubradial",
+                        "wall_hubbottom",
+                        "wall_hubtop",
+                        "wall_bladebottom",
+                        "wall_bladetop",
+                        "wall_bladethickness",
+                        "rotor_top",
+                        "rotor_bottom",
+                        "rotor_side",
+                        "s1",
+                        "symmetry_cyclic_1.1",
+                        "symmetry_cyclic_2.1",
+                        "wall_statortop",
+                        "wall_statorbottom",
+                        "wall_statorside"
+                    ]
+                },
+                "CheckPoint": "default-on",
+                "CommandName": "GenerateTheSurfaceMeshWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Generate the Surface Mesh"
+            },
+            "TaskObject:TaskObject4": {
+                "Arguments": {
+                    "NonConformal": "No",
+                    "SetupType": "The geometry consists of only fluid regions with no voids",
+                    "WallToInternal": "Yes"
+                },
+                "CommandName": "GeometrySetup",
+                "InactiveTaskList": [
+                    "TaskObject6",
+                    "TaskObject8"
+                ],
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskList": [
+                    "TaskObject5",
+                    "TaskObject7"
+                ],
+                "TaskType": "Conditional",
+                "_name_": "Describe Geometry"
+            },
+            "TaskObject:TaskObject5": {
+                "Arguments": {
+                    "EdgeLabels": "__________None",
+                    "GapDistance": "0.001953125",
+                    "GapDistanceConnect": "0",
+                    "InterfaceSelect": "Manual",
+                    "SMImprovePreferences": {
+                        "AdvancedImprove": "no",
+                        "AllowDefeaturing": "no",
+                        "SIQualityCollapseLimit": "0.84999999999999998",
+                        "SIQualityIterations": "5",
+                        "SIQualityMaxAngle": "80",
+                        "SIRemoveStep": "no",
+                        "SIStepQualityLimit": "0",
+                        "SIStepWidth": "0",
+                        "ShowSMImprovePreferences": "false"
+                    },
+                    "STMinSize": "0.00390625",
+                    "ShareTopologyPreferences": {
+                        "AdvancedImprove": "no",
+                        "AllowDefeaturing": "no",
+                        "ConnectLabelWildcard": "*int*",
+                        "ExecuteJoinIntersect": "Join Only",
+                        "FluidLabelWildcard": "*fluid",
+                        "IntfLabelList": "__________None",
+                        "ModelIsPeriodic": "no",
+                        "NumberOfJoinTries": "3",
+                        "Operation": "Join-Intersect",
+                        "PerLabelList": "__________None",
+                        "RelativeShareTopologyTolerance": "0.10000000000000001",
+                        "STRenameInternals": "yes",
+                        "STToleranceIncrement": "0.050000000000000003",
+                        "ShareTopologyAngle": "40",
+                        "ShowShareTopologyPreferences": "false"
+                    },
+                    "SurfaceMeshPreferences": {
+                        "AutoAssignZoneTypes": "yes",
+                        "AutoMerge": "true",
+                        "AutoSurfaceRemesh": "auto",
+                        "FoldFaceLimit": "10",
+                        "SMQualityCollapseLimit": "0.94999999999999996",
+                        "SMQualityImprove": "yes",
+                        "SMQualityImproveLimit": "0.80000000000000004",
+                        "SMQualityMaxAngle": "80",
+                        "SMRemoveStep": "no",
+                        "SMSeparation": "auto",
+                        "SMSeparationAngle": "40",
+                        "SMStepWidth": "0",
+                        "SelfIntersectCheck": "yes",
+                        "SetVolumeMeshMaxSize": "no",
+                        "ShowSurfaceMeshPreferences": "false",
+                        "VolumeMeshMaxSize": "0.0625"
+                    }
+                },
+                "CheckPoint": "default-on",
+                "CommandName": "ShareTopology",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Apply Share Topology"
+            },
+            "TaskObject:TaskObject6": {
+                "CommandName": "Capping",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound",
+                "_name_": "Enclose Fluid Regions (Capping)"
+            },
+            "TaskObject:TaskObject7": {
+                "CommandName": "UpdateBoundaries",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Update Boundaries"
+            },
+            "TaskObject:TaskObject8": {
+                "CheckPoint": "default-on",
+                "CommandName": "CreateRegions",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Create Regions"
+            },
+            "TaskObject:TaskObject9": {
+                "CommandName": "UpdateRegions",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Update Regions"
+            },
+            "TaskObject:TaskObject10": {
+                "Arguments": "",
+                "CommandName": "AddBoundaryLayers",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskList": [
+                    "TaskObject13"
+                ],
+                "TaskType": "Compound",
+                "_name_": "Add Boundary Layers"
+            },
+            "TaskObject:TaskObject11": {
+                "Arguments": {
+                    "VolumeFill": "polyhedra",
+                    "VolumeFillControls": {
+                        "MaxSize": "0.13474212221047979"
+                    }
+                },
+                "CheckPoint": "default-on",
+                "CommandName": "GenerateTheVolumeMeshWTM",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Generate the Volume Mesh"
+            },
+            "TaskObject:TaskObject12": {
+                "Arguments": {
+                    "LCSVector": {
+                        "VectorY": "1"
+                    },
+                    "LabelList": [
+                        "symmetry_cyclic_1"
+                    ],
+                    "Method": "Manual - pick reference side",
+                    "PeriodicityAngle": "120"
+                },
+                "CheckPoint": "default-on",
+                "CommandName": "SetUpPeriodicBoundaries",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Simple",
+                "_name_": "Set Up Periodic Boundaries"
+            },
+            "TaskObject:TaskObject13": {
+                "Arguments": {
+                    "BLControlName": "smooth-transition_1",
+                    "BLRegionList": [
+                        "s1",
+                        "r1"
+                    ],
+                    "BLZoneList": [
+                        "wall_bladethickness",
+                        "wall_bladetop",
+                        "wall_bladebottom",
+                        "wall_hubtop",
+                        "wall_hubbottom",
+                        "wall_hubradial"
+                    ],
+                    "BlLabelList": [
+                        "wall_bladebottom",
+                        "wall_bladethickness",
+                        "wall_bladetop",
+                        "wall_hubbottom",
+                        "wall_hubradial",
+                        "wall_hubtop"
+                    ],
+                    "CompleteBlLabelList": [
+                        "wall_bladebottom",
+                        "wall_bladethickness",
+                        "wall_bladetop",
+                        "wall_hubbottom",
+                        "wall_hubradial",
+                        "wall_hubtop"
+                    ],
+                    "FaceScope": {
+                        "GrowOn": "selected-labels"
+                    },
+                    "LocalPrismPreferences": {
+                        "Continuous": "Continuous"
+                    },
+                    "NumberOfLayers": "5"
+                },
+                "CommandName": "AddBoundaryLayers",
+                "ObjectPath": "",
+                "State": "Out-of-date",
+                "TaskType": "Compound Child",
+                "_name_": "smooth-transition_1"
+            },
+            "Workflow": {
+                "CurrentTask": "TaskObject11",
+                "TaskList": [
+                    "TaskObject1",
+                    "TaskObject2",
+                    "TaskObject3",
+                    "TaskObject4",
+                    "TaskObject12",
+                    "TaskObject9",
+                    "TaskObject10",
+                    "TaskObject11"
+                ],
+                "WorkflowType": "Watertight Geometry"
+            }
+        }
+    },
+    "meshing": {
+        "version": "24.2",
+        "ROOT": {
+            "GlobalSettings": {
+                "AreaUnit": "m^2",
+                "EnableCleanCAD": "true",
+                "EnableComplexMeshing": "false",
+                "InitialVersion": "24.2",
+                "LengthUnit": "m",
+                "NormalMode": "false",
+                "VolumeUnit": "m^3"
+            }
+        }
+    },
+    "PartManagement": {
+        "version": "24.2",
+        "ROOT": {
+            "Node:Node1": {
+                "Name": "Meshing Model",
+                "_name_": "Meshing Model"
+            }
+        }
+    }
+}

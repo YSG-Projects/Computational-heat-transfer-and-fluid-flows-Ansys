@@ -1,0 +1,12 @@
+﻿# 
+# This file contains the parameter values of the Design Points successfully updated by Ansys Workbench.
+# Project name: fin_analysis
+# Creation date: 01/29/2025 23:19:34
+# 
+# 01/29/2025 23:19:34
+# The parameters defined in the project are:
+# ,P1 - T_base [K],P2 - htc_1 [W m^-2 K^-1],P3 - T_ambient_1 [K],P4 - T_base_1 [K]
+# 
+# The following header line defines the name of the columns by reference to the parameters.
+Name,P1,P2,P3,P4
+DP 0,337,10,300,327

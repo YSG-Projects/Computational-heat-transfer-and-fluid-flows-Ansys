@@ -1,0 +1,9 @@
+(title "Velocity Magnitude")
+(labels "Position" "Velocity Magnitude")
+
+((xy/key/label "10x3")
+0.0015	0
+0.001	0.0629802
+0.0005	0.101286
+0	0.114172
+)

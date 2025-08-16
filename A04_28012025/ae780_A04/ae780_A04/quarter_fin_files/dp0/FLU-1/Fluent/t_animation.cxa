@@ -1,0 +1,66 @@
+AnimationSequence1.0
+NAME: t_animation
+WINID: 0
+STORAGE: 5
+PLOTANIMATION: 0
+FRAMES: 60
+Frame 0 5 t_animation_0000.hsf 0
+Frame 1 5 t_animation_0001.hsf 0
+Frame 2 5 t_animation_0002.hsf 0
+Frame 3 5 t_animation_0003.hsf 0
+Frame 4 5 t_animation_0004.hsf 0
+Frame 5 5 t_animation_0005.hsf 0
+Frame 6 5 t_animation_0006.hsf 0
+Frame 7 5 t_animation_0007.hsf 0
+Frame 8 5 t_animation_0008.hsf 0
+Frame 9 5 t_animation_0009.hsf 0
+Frame 10 5 t_animation_0010.hsf 0
+Frame 11 5 t_animation_0011.hsf 0
+Frame 12 5 t_animation_0012.hsf 0
+Frame 13 5 t_animation_0013.hsf 0
+Frame 14 5 t_animation_0014.hsf 0
+Frame 15 5 t_animation_0015.hsf 0
+Frame 16 5 t_animation_0016.hsf 0
+Frame 17 5 t_animation_0017.hsf 0
+Frame 18 5 t_animation_0018.hsf 0
+Frame 19 5 t_animation_0019.hsf 0
+Frame 20 5 t_animation_0020.hsf 0
+Frame 21 5 t_animation_0021.hsf 0
+Frame 22 5 t_animation_0022.hsf 0
+Frame 23 5 t_animation_0023.hsf 0
+Frame 24 5 t_animation_0024.hsf 0
+Frame 25 5 t_animation_0025.hsf 0
+Frame 26 5 t_animation_0026.hsf 0
+Frame 27 5 t_animation_0027.hsf 0
+Frame 28 5 t_animation_0028.hsf 0
+Frame 29 5 t_animation_0029.hsf 0
+Frame 30 5 t_animation_0030.hsf 0
+Frame 31 5 t_animation_0031.hsf 0
+Frame 32 5 t_animation_0032.hsf 0
+Frame 33 5 t_animation_0033.hsf 0
+Frame 34 5 t_animation_0034.hsf 0
+Frame 35 5 t_animation_0035.hsf 0
+Frame 36 5 t_animation_0036.hsf 0
+Frame 37 5 t_animation_0037.hsf 0
+Frame 38 5 t_animation_0038.hsf 0
+Frame 39 5 t_animation_0039.hsf 0
+Frame 40 5 t_animation_0040.hsf 0
+Frame 41 5 t_animation_0041.hsf 0
+Frame 42 5 t_animation_0042.hsf 0
+Frame 43 5 t_animation_0043.hsf 0
+Frame 44 5 t_animation_0044.hsf 0
+Frame 45 5 t_animation_0045.hsf 0
+Frame 46 5 t_animation_0046.hsf 0
+Frame 47 5 t_animation_0047.hsf 0
+Frame 48 5 t_animation_0048.hsf 0
+Frame 49 5 t_animation_0049.hsf 0
+Frame 50 5 t_animation_0050.hsf 0
+Frame 51 5 t_animation_0051.hsf 0
+Frame 52 5 t_animation_0052.hsf 0
+Frame 53 5 t_animation_0053.hsf 0
+Frame 54 5 t_animation_0054.hsf 0
+Frame 55 5 t_animation_0055.hsf 0
+Frame 56 5 t_animation_0056.hsf 0
+Frame 57 5 t_animation_0057.hsf 0
+Frame 58 5 t_animation_0058.hsf 0
+Frame 59 5 t_animation_0059.hsf 0

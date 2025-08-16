@@ -1,0 +1,38 @@
+(title "Static Temperature")
+(labels "Position" "Static Temperature")
+
+((xy/key/label "p=0.5mm")
+0.0005	293.257
+)
+
+((xy/key/label "p=0mm")
+0	293.273
+)
+
+((xy/key/label "p=1mm")
+0.001	293.248
+)
+
+((xy/key/label "p=2mm")
+0.002	293.238
+)
+
+((xy/key/label "p=3mm")
+0.003	293.227
+)
+
+((xy/key/label "p=4mm")
+0.004	293.219
+)
+
+((xy/key/label "p=5mm")
+0.005	293.213
+)
+
+((xy/key/label "p=6mm")
+0.006	293.209
+)
+
+((xy/key/label "p=7mm")
+0.007	293.208
+)

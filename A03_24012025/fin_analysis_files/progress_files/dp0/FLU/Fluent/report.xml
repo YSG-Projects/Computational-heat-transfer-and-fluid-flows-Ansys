@@ -1,0 +1,275 @@
+<FluentXMLReport>
+<version>
+Fluent
+Version: 3d, dp, pbns, sstkw (3d, double precision, pressure-based, SST k-omega)
+Release: 24.2.0
+Title: 
+</version>
+
+<Models>
+
+Models
+------
+
+   Model                        Settings                       
+   ---------------------------------------------------------
+   Space                        3D                             
+   Time                         Steady                         
+   Viscous                      SST k-omega turbulence model   
+   Heat Transfer                Enabled                        
+   Solidification and Melting   Disabled                       
+   Radiation                    None                           
+   Species                      Disabled                       
+   Coupled Dispersed Phase      Disabled                       
+   NOx Pollutants               Disabled                       
+   SOx Pollutants               Disabled                       
+   Soot                         Disabled                       
+   Mercury Pollutants           Disabled                       
+   Structure                    Disabled                       
+   Acoustics                    Disabled                       
+   Eulerian Wall Film           Disabled                       
+   Potential/Electrochemistry   Disabled                       
+   Multiphase                   Disabled                       
+
+</Models>
+
+<MaterialProperties>
+Material Properties
+-------------------
+
+   Material: titanium (solid)
+
+      Property               Units      Method     Value(s)   
+      -----------------------------------------------------
+      Density                kg/m^3     constant   4850       
+      Cp (Specific Heat)     J/(kg K)   constant   544.25     
+      Thermal Conductivity   W/(m K)    constant   7.44       
+
+   Material: nickel (solid)
+
+      Property               Units      Method     Value(s)   
+      -----------------------------------------------------
+      Density                kg/m^3     constant   8900       
+      Cp (Specific Heat)     J/(kg K)   constant   460.6      
+      Thermal Conductivity   W/(m K)    constant   91.74      
+
+   Material: steel (solid)
+
+      Property               Units      Method     Value(s)   
+      -----------------------------------------------------
+      Density                kg/m^3     constant   8030       
+      Cp (Specific Heat)     J/(kg K)   constant   502.48     
+      Thermal Conductivity   W/(m K)    constant   16.27      
+
+   Material: air (fluid)
+
+      Property               Units      Method     Value(s)     
+      -------------------------------------------------------
+      Density                kg/m^3     constant   1.225        
+      Cp (Specific Heat)     J/(kg K)   constant   1006.43      
+      Thermal Conductivity   W/(m K)    constant   0.0242       
+      Viscosity              kg/(m s)   constant   1.7894e-05   
+      Molecular Weight       kg/kmol    constant   28.966       
+
+   Material: aluminum (solid)
+
+      Property               Units      Method     Value(s)   
+      -----------------------------------------------------
+      Density                kg/m^3     constant   2719       
+      Cp (Specific Heat)     J/(kg K)   constant   871        
+      Thermal Conductivity   W/(m K)    constant   202.4      
+
+</MaterialProperties>
+
+<CellZoneConditions>
+Cell Zone Conditions
+--------------------
+
+   Zones
+
+      name                  id   type    
+      --------------------------------
+      geom-1-lpd35-354111   5    solid   
+      geom-1-lpd35-35411    4    solid   
+
+   Setup Conditions
+
+      geom-1-lpd35-354111
+
+         Condition       Value      
+         ------------------------
+         Material Name   aluminum   
+         Frame Motion?   no         
+         Mesh Motion?    no         
+
+      geom-1-lpd35-35411
+
+         Condition       Value      
+         ------------------------
+         Material Name   aluminum   
+         Frame Motion?   no         
+         Mesh Motion?    no         
+
+</CellZoneConditions>
+
+<BoundaryConditions>
+Boundary Conditions
+-------------------
+
+   Zones
+
+      name                             id   type       
+      ----------------------------------------------
+      base-geom-1-lpd35-35411          8    wall       
+      base-geom-1-lpd35-354111         9    wall       
+      symmetry_x-geom-1-lpd35-35411    10   symmetry   
+      symmetry_x-geom-1-lpd35-354111   11   symmetry   
+      symmetry_z                       12   symmetry   
+      top-geom-1-lpd35-35411           13   wall       
+      top-geom-1-lpd35-354111          14   wall       
+      side-geom-1-lpd35-35411          15   wall       
+      side-geom-1-lpd35-354111         16   wall       
+
+   Setup Conditions
+
+      base-geom-1-lpd35-35411
+
+         Condition         Value                         
+         ---------------------------------------------
+         Material Name     aluminum                      
+         Thermal BC Type   Temperature                   
+         Temperature       (profile __expr__ T_base_1)   
+
+      base-geom-1-lpd35-354111
+
+         Condition         Value                         
+         ---------------------------------------------
+         Material Name     aluminum                      
+         Thermal BC Type   Temperature                   
+         Temperature       (profile __expr__ T_base_1)   
+
+      symmetry_x-geom-1-lpd35-35411
+
+         Condition   Value   
+         -----------------
+
+      symmetry_x-geom-1-lpd35-354111
+
+         Condition   Value   
+         -----------------
+
+      symmetry_z
+
+         Condition   Value   
+         -----------------
+
+      top-geom-1-lpd35-35411
+
+         Condition                              Value                            
+         ---------------------------------------------------------------------
+         Material Name                          aluminum                         
+         Thermal BC Type                        Convection                       
+         Convective Heat Transfer Coefficient   (profile __expr__ htc_1)         
+         Free Stream Temperature                (profile __expr__ T_ambient_1)   
+
+      top-geom-1-lpd35-354111
+
+         Condition                              Value                            
+         ---------------------------------------------------------------------
+         Material Name                          aluminum                         
+         Thermal BC Type                        Convection                       
+         Convective Heat Transfer Coefficient   (profile __expr__ htc_1)         
+         Free Stream Temperature                (profile __expr__ T_ambient_1)   
+
+      side-geom-1-lpd35-35411
+
+         Condition                              Value                            
+         ---------------------------------------------------------------------
+         Material Name                          aluminum                         
+         Thermal BC Type                        Convection                       
+         Convective Heat Transfer Coefficient   (profile __expr__ htc_1)         
+         Free Stream Temperature                (profile __expr__ T_ambient_1)   
+
+      side-geom-1-lpd35-354111
+
+         Condition                              Value                            
+         ---------------------------------------------------------------------
+         Material Name                          aluminum                         
+         Thermal BC Type                        Convection                       
+         Convective Heat Transfer Coefficient   (profile __expr__ htc_1)         
+         Free Stream Temperature                (profile __expr__ T_ambient_1)   
+
+</BoundaryConditions>
+
+<SolverSettings>
+Solver Settings
+---------------
+
+   Equations
+
+      Equation     Solved   
+      -------------------
+      Flow         no       
+      Turbulence   no       
+      Energy       yes      
+
+   Numerics
+
+      Numeric                         Enabled   
+      ---------------------------------------
+      Absolute Velocity Formulation   yes       
+
+   Pseudo Time Explicit Relaxation Factors
+
+      Variable                    Relaxation Factor   
+      ---------------------------------------------
+      Density                     1                   
+      Body Forces                 1                   
+      Turbulent Kinetic Energy    0.75                
+      Specific Dissipation Rate   0.75                
+      Turbulent Viscosity         1                   
+      Energy                      0.75                
+      Explicit Momentum           0.5                 
+      Explicit Pressure           0.5                 
+
+   Linear Solver
+
+      Variable                    Solver Type   Termination Criterion   Residual Reduction Tolerance   
+      ----------------------------------------------------------------------------------------------
+      Flow                        F-Cycle       0.1                                                    
+      Turbulent Kinetic Energy    F-Cycle       0.1                                                    
+      Specific Dissipation Rate   F-Cycle       0.1                                                    
+      Energy                      F-Cycle       0.1                                                    
+
+   Pressure-Velocity Coupling
+
+      Parameter                               Value     
+      -----------------------------------------------
+      Type                                    Coupled   
+      Pseudo Time Method (Global Time Step)   yes       
+
+   Discretization Scheme
+
+      Variable                    Scheme                
+      -----------------------------------------------
+      Pressure                    Second Order          
+      Momentum                    Second Order Upwind   
+      Turbulent Kinetic Energy    Second Order Upwind   
+      Specific Dissipation Rate   Second Order Upwind   
+      Energy                      Second Order Upwind   
+
+   Solution Limits
+
+      Quantity                                 Limit    
+      -----------------------------------------------
+      Minimum Absolute Pressure [Pa]           1        
+      Maximum Absolute Pressure [Pa]           5e+10    
+      Minimum Static Temperature [K]           1        
+      Maximum Static Temperature [K]           5000     
+      Minimum Turb. Kinetic Energy [m^2/s^2]   1e-14    
+      Minimum Spec. Dissipation Rate [s^-1]    1e-20    
+      Maximum Turb. Viscosity Ratio            100000   
+
+</SolverSettings>
+
+</FluentXMLReport>

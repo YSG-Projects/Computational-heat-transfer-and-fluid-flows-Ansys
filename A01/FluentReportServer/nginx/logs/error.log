@@ -1,0 +1,1 @@
+2025/01/10 19:16:17 [error] 12800#8428: *383 WSARecv() failed (10054: An existing connection was forcibly closed by the remote host) while reading response header from upstream, client: 127.0.0.1, server: 127.0.0.1, request: "GET /item/api_stop_local/ HTTP/1.1", upstream: "http://127.0.0.1:5640/item/api_stop_local/", host: "127.0.0.1:19540"

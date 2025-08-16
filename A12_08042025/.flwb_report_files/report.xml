@@ -1,0 +1,318 @@
+<FluentXMLReport>
+<version>
+Fluent
+Version: axi, pbns, spe, sstkw (axi, pressure-based,  species, SST k-omega)
+Release: 24.2.0
+Title: 
+</version>
+
+<Models>
+
+Models
+------
+
+   Model                        Settings                       
+   ---------------------------------------------------------
+   Space                        Axisymmetric                   
+   Time                         Steady                         
+   Viscous                      SST k-omega turbulence model   
+   Heat Transfer                Enabled                        
+   Solidification and Melting   Disabled                       
+   Radiation                    None                           
+   Species                      Non-Reacting (5 species)       
+   Coupled Dispersed Phase      Enabled                        
+   NOx Pollutants               Disabled                       
+   SOx Pollutants               Disabled                       
+   Soot                         Disabled                       
+   Mercury Pollutants           Disabled                       
+   Structure                    Disabled                       
+   Acoustics                    Disabled                       
+   Eulerian Wall Film           Disabled                       
+   Potential/Electrochemistry   Disabled                       
+   Multiphase                   Disabled                       
+
+</Models>
+
+<MaterialProperties>
+Material Properties
+-------------------
+
+   Material: methyl-alcohol-liquid (droplet-particle)
+
+      Property                            Units      Method                 Value(s)                                                                                                                                                                                          
+      ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      Density                             kg/m^3     constant               785                                                                                                                                                                                               
+      Cp (Specific Heat)                  J/(kg K)   constant               2534                                                                                                                                                                                              
+      Latent Heat                         J/kg       constant               1100301                                                                                                                                                                                           
+      Vaporization Temperature            K          constant               257                                                                                                                                                                                               
+      Boiling Point                       K          constant               338                                                                                                                                                                                               
+      Volatile Component Fraction         %          constant               100                                                                                                                                                                                               
+      Binary Diffusivity                  m^2/s      film-averaged          ((averaging-coefficient 0.3333) (film-diffusivity (polynomial piecewise-linear (273 . 1.32e-05) (300 . 1.56e-05) (350 . 2.04e-05) (400 . 2.58e-05) (450 . 3.17e-05)) (constant . 1.32e-05)))      
+      Diffusivity Reference Pressure      Pa         none                   #f                                                                                                                                                                                                
+      Saturation Vapor Pressure           Pa         piecewise-linear       (257 1329) (267 2658) (278 5316) (285 7974) (294 13289) (308 26579) (323 53158) (338 101000) (357 202000) (386 505000) (410 1000000) (439 2000000) (458 3000000) (485 5000000) (512.64 8097000)   
+      Heat of Pyrolysis                   J/kg       constant               0                                                                                                                                                                                                 
+      Temperature Averaging Coefficient              none                   #f                                                                                                                                                                                                
+      Composition Averaging Coefficient              none                   #f                                                                                                                                                                                                
+      Vaporization/Boiling Model                     diffusion-controlled   #f                                                                                                                                                                                                
+      Thermolysis Model                              none                   #f                                                                                                                                                                                                
+
+   Material: methyl-alcohol-air (mixture)
+
+      Property               Units      Method                     Value(s)                
+      ----------------------------------------------------------------------------------
+      Mixture Species                   names                      (ch3oh o2 co2 h2o n2)   
+      Density                kg/m^3     incompressible-ideal-gas   #f                      
+      Cp (Specific Heat)     J/(kg K)   mixing-law                 #f                      
+      Thermal Conductivity   W/(m K)    constant                   0.0454                  
+      Viscosity              kg/(m s)   constant                   1.72e-05                
+      Mass Diffusivity       m^2/s      constant-dilute-appx       (2.88e-05)              
+
+   Material: (nitrogen . methyl-alcohol-air) (fluid)
+
+      Property             Units      Method                 Value(s)                                                                                                                                                    
+      ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      Cp (Specific Heat)   J/(kg K)   piecewise-polynomial   (300-1000: 979.04298 0.4179639 -0.0011762792 1.6743943e-06 -7.2562971e-10) (1000-5000: 868.62291 0.44162954 -0.00016872295 2.9967875e-08 -2.0043858e-12)    
+      Molecular Weight     kg/kmol    constant               28.0134                                                                                                                                                     
+
+   Material: (water-vapor . methyl-alcohol-air) (fluid)
+
+      Property             Units      Method                 Value(s)                                                                                                                                                  
+      --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      Cp (Specific Heat)   J/(kg K)   piecewise-polynomial   (300-1000: 1563.0767 1.6037546 -0.0029327841 3.2161009e-06 -1.1568268e-09) (1000-5000: 1233.2338 1.4105233 -0.00040291411 5.5427718e-08 -2.949824e-12)    
+      Molecular Weight     kg/kmol    constant               18.01534                                                                                                                                                  
+
+   Material: (carbon-dioxide . methyl-alcohol-air) (fluid)
+
+      Property             Units      Method                 Value(s)                                                                                                                                                   
+      ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      Cp (Specific Heat)   J/(kg K)   piecewise-polynomial   (300-1000: 429.92889 1.8744735 -0.001966485 1.2972514e-06 -3.9999562e-10) (1000-5000: 841.37645 0.59323928 -0.00024151675 4.5227279e-08 -3.1531301e-12)    
+      Molecular Weight     kg/kmol    constant               44.00995                                                                                                                                                   
+
+   Material: (oxygen . methyl-alcohol-air) (fluid)
+
+      Property             Units      Method                 Value(s)                                                                                                                                                      
+      ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      Cp (Specific Heat)   J/(kg K)   piecewise-polynomial   (300-1000: 834.82647 0.29295801 -0.00014956371 3.4138849e-07 -2.2783585e-10) (1000-5000: 960.75234 0.15941258 -3.2708852e-05 4.6127648e-09 -2.9528324e-13)    
+      Molecular Weight     kg/kmol    constant               31.9988                                                                                                                                                       
+
+   Material: (methyl-alcohol-vapor . methyl-alcohol-air) (fluid)
+
+      Property             Units      Method                 Value(s)                                                                                                                                                  
+      --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      Cp (Specific Heat)   J/(kg K)   piecewise-polynomial   (300-1000: 690.24415 1.9049676 0.0018604779 -2.2816497e-06 6.2030285e-10) (1000-5000: 1045.4569 2.4330296 -0.00079147706 1.1310155e-07 -5.7726906e-12)    
+      Molecular Weight     kg/kmol    constant               32.04                                                                                                                                                     
+
+   Material: air (fluid)
+
+      Property               Units      Method     Value(s)     
+      -------------------------------------------------------
+      Density                kg/m^3     constant   1.225        
+      Cp (Specific Heat)     J/(kg K)   constant   1006.43      
+      Thermal Conductivity   W/(m K)    constant   0.0242       
+      Viscosity              kg/(m s)   constant   1.7894e-05   
+      Molecular Weight       kg/kmol    constant   28.966       
+
+   Material: aluminum (solid)
+
+      Property               Units      Method     Value(s)   
+      -----------------------------------------------------
+      Density                kg/m^3     constant   2719       
+      Cp (Specific Heat)     J/(kg K)   constant   871        
+      Thermal Conductivity   W/(m K)    constant   202.4      
+
+</MaterialProperties>
+
+<CellZoneConditions>
+Cell Zone Conditions
+--------------------
+
+   Zones
+
+      name                 id   type    
+      -------------------------------
+      solid-geom_surface   3    fluid   
+
+   Setup Conditions
+
+      solid-geom_surface
+
+         Condition       Value   
+         ---------------------
+         Frame Motion?   no      
+         Mesh Motion?    no      
+
+</CellZoneConditions>
+
+<BoundaryConditions>
+Boundary Conditions
+-------------------
+
+   Zones
+
+      name                  id   type              
+      ------------------------------------------
+      wall_spray_tip        13   velocity-inlet    
+      wall_chamber_radial   11   pressure-inlet    
+      wall_chamber_axial    10   pressure-inlet    
+      inlet_jet             6    velocity-inlet    
+      outlet                7    pressure-outlet   
+      axis                  8    axis              
+      wall_jet_duct         9    wall              
+      wall_injectorhead     12   wall              
+
+   Setup Conditions
+
+      wall_spray_tip
+
+         Condition                  Value                                                                                                                      
+         ---------------------------------------------------------------------------------------------------------------------------------------------------
+         Velocity Magnitude [m/s]   20                                                                                                                         
+                                    (((constant . 0) (profile  )) ((constant . 0.21) (profile  )) ((constant . 0) (profile  )) ((constant . 0) (profile  )))   
+         Discrete Phase BC Type     reflect                                                                                                                    
+
+      wall_chamber_radial
+
+         Condition                Value                                                                                                                      
+         -------------------------------------------------------------------------------------------------------------------------------------------------
+                                  (((constant . 0) (profile  )) ((constant . 0.21) (profile  )) ((constant . 0) (profile  )) ((constant . 0) (profile  )))   
+         Discrete Phase BC Type   reflect                                                                                                                    
+
+      wall_chamber_axial
+
+         Condition                Value                                                                                                                      
+         -------------------------------------------------------------------------------------------------------------------------------------------------
+                                  (((constant . 0) (profile  )) ((constant . 0.21) (profile  )) ((constant . 0) (profile  )) ((constant . 0) (profile  )))   
+         Discrete Phase BC Type   reflect                                                                                                                    
+
+      inlet_jet
+
+         Condition                  Value                                                                                                                      
+         ---------------------------------------------------------------------------------------------------------------------------------------------------
+         Velocity Magnitude [m/s]   20                                                                                                                         
+         Temperature [K]            800                                                                                                                        
+                                    (((constant . 0) (profile  )) ((constant . 0.21) (profile  )) ((constant . 0) (profile  )) ((constant . 0) (profile  )))   
+
+      outlet
+
+         Condition   Value                                                                                                                      
+         ------------------------------------------------------------------------------------------------------------------------------------
+         Backflow    (((constant . 0) (profile  )) ((constant . 0.21) (profile  )) ((constant . 0) (profile  )) ((constant . 0) (profile  )))   
+
+      axis
+
+         Condition   Value   
+         -----------------
+
+      wall_jet_duct
+
+         Condition                     Value                                                                                                                   
+         ---------------------------------------------------------------------------------------------------------------------------------------------------
+         Thermal BC Type               Heat Flux                                                                                                               
+         Wall Motion                   Stationary Wall                                                                                                         
+         Shear Boundary Condition      No Slip                                                                                                                 
+         Wall Surface Roughness        Standard                                                                                                                
+         Species Boundary Conditions   Specified Flux (Mass)/Specified Flux (Mass)                                                                             
+                                       (((constant . 0) (profile  )) ((constant . 0) (profile  )) ((constant . 0) (profile  )) ((constant . 0) (profile  )))   
+
+      wall_injectorhead
+
+         Condition                     Value                                                                                                                   
+         ---------------------------------------------------------------------------------------------------------------------------------------------------
+         Thermal BC Type               Heat Flux                                                                                                               
+         Wall Motion                   Stationary Wall                                                                                                         
+         Shear Boundary Condition      No Slip                                                                                                                 
+         Wall Surface Roughness        Standard                                                                                                                
+         Species Boundary Conditions   Specified Flux (Mass)/Specified Flux (Mass)                                                                             
+                                       (((constant . 0) (profile  )) ((constant . 0) (profile  )) ((constant . 0) (profile  )) ((constant . 0) (profile  )))   
+
+</BoundaryConditions>
+
+<SolverSettings>
+Solver Settings
+---------------
+
+   Equations
+
+      Equation     Solved   
+      -------------------
+      Flow         yes      
+      Turbulence   yes      
+      ch3oh        yes      
+      o2           yes      
+      co2          no       
+      h2o          no       
+      Energy       yes      
+
+   Numerics
+
+      Numeric                         Enabled   
+      ---------------------------------------
+      Absolute Velocity Formulation   yes       
+
+   Pseudo Time Explicit Relaxation Factors
+
+      Variable                    Relaxation Factor   
+      ---------------------------------------------
+      Density                     0.25                
+      Body Forces                 1                   
+      Turbulent Kinetic Energy    0.75                
+      Specific Dissipation Rate   0.75                
+      Turbulent Viscosity         1                   
+      ch3oh                       0.75                
+      o2                          0.75                
+      co2                         0.75                
+      h2o                         0.75                
+      Energy                      0.75                
+      Discrete Phase Sources      0.5                 
+      Explicit Momentum           0.5                 
+      Explicit Pressure           0.5                 
+
+   Linear Solver
+
+      Variable                    Solver Type   Termination Criterion   Residual Reduction Tolerance   
+      ----------------------------------------------------------------------------------------------
+      Flow                        F-Cycle       0.1                                                    
+      Turbulent Kinetic Energy    F-Cycle       0.1                                                    
+      Specific Dissipation Rate   F-Cycle       0.1                                                    
+      ch3oh                       F-Cycle       0.1                                                    
+      o2                          F-Cycle       0.1                                                    
+      co2                         F-Cycle       0.1                                                    
+      h2o                         F-Cycle       0.1                                                    
+      Energy                      F-Cycle       0.1                                                    
+
+   Pressure-Velocity Coupling
+
+      Parameter                               Value     
+      -----------------------------------------------
+      Type                                    Coupled   
+      Pseudo Time Method (Global Time Step)   yes       
+
+   Discretization Scheme
+
+      Variable                    Scheme                
+      -----------------------------------------------
+      Pressure                    Second Order          
+      Momentum                    Second Order Upwind   
+      Turbulent Kinetic Energy    Second Order Upwind   
+      Specific Dissipation Rate   Second Order Upwind   
+      ch3oh                       Second Order Upwind   
+      o2                          Second Order Upwind   
+      co2                         Second Order Upwind   
+      h2o                         Second Order Upwind   
+      Energy                      Second Order Upwind   
+
+   Solution Limits
+
+      Quantity                                 Limit    
+      -----------------------------------------------
+      Minimum Absolute Pressure [Pa]           1        
+      Maximum Absolute Pressure [Pa]           5e+10    
+      Minimum Static Temperature [K]           1        
+      Maximum Static Temperature [K]           5000     
+      Minimum Turb. Kinetic Energy [m^2/s^2]   1e-14    
+      Minimum Spec. Dissipation Rate [s^-1]    1e-20    
+      Maximum Turb. Viscosity Ratio            100000   
+
+</SolverSettings>
+
+</FluentXMLReport>
